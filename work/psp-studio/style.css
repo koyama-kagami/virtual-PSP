@@ -38,3 +38,13 @@ button:focus-visible,a:focus-visible{outline:2px solid #555e68;outline-offset:4p
 @media(max-width:380px){.brand{gap:6px}.brand .brand-mark{width:54px}.model-option{width:39px;font-size:10px}.toolbar{gap:2px}.view-button{padding:10px 8px}.icon-button{width:31px}.toolbar-divider{margin:0 3px}}
 @media(max-height:500px){.showcase{padding-bottom:12px}.brand,.model-picker{top:14px}#viewport{top:58px;bottom:0}.bottom-area{gap:8px}.help-panel{bottom:75px;max-height:calc(100dvh - 95px)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+@media(max-width:440px){
+  .toolbar:has(#slide:not([hidden])){gap:1px}
+  .toolbar:has(#slide:not([hidden])) .view-button{padding-inline:6px}
+  .toolbar:has(#slide:not([hidden])) .icon-button{width:29px}
+}
+@media(max-width:350px){
+  .toolbar .view-button{padding-inline:5px;white-space:nowrap}
+  .toolbar:has(#slide:not([hidden])) .view-button{padding-inline:3px}
+  .toolbar-divider{margin-inline:1px}
+}

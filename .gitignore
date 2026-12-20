@@ -9,6 +9,7 @@
 /docs/*
 !/docs/screenshots/
 !/docs/architecture.md
+!/docs/HANDOFF.md
 !/docs/psp-runtime-quickstart.md
 /work/*
 !/work/psp-studio/

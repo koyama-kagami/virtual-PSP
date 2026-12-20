@@ -1,13 +1,17 @@
-/** Build once after the device is assembled; moving controls keep their meshes. */
 export function createControlPicker(root, raycaster) {
-  const controls = [];
-  root.traverse(object => {
-    if (object.isMesh && object.userData.control) controls.push(object);
-  });
+  // Opening a drive can add meshes. Raycaster itself ignores object.visible,
+  // so collect only visible subtrees and keep invisible hit materials intact.
+  const controls = [], surfaces = [];
+  function collect(object) {
+    if (!object.isMesh) return;
+    surfaces.push(object);
+    if (object.userData.control) controls.push(object);
+  }
   const candidates = [], intersections = [];
 
   return function pickControl() {
-    candidates.length = 0;
+    controls.length = surfaces.length = candidates.length = 0;
+    root.traverseVisible(collect);
     raycaster.intersectObjects(controls, false, candidates);
     // Most hover positions miss every control. Avoid testing the detailed shell
     // and drive mechanism until there is a control that could actually be hit.
@@ -16,7 +20,7 @@ export function createControlPicker(root, raycaster) {
     raycaster.far = Math.min(previousFar, candidates[0].distance + .00001);
     intersections.length = 0;
     try {
-      raycaster.intersectObject(root, true, intersections);
+      raycaster.intersectObjects(surfaces, false, intersections);
       for (const hit of intersections) {
         if (hit.object.userData.control) return hit.object.userData.control;
         const material = hit.object.material;

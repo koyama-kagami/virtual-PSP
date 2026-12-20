@@ -1,7 +1,9 @@
 /** Release scene-owned assets; application-owned media must be explicitly borrowed. */
 export function disposeSceneResources(scene, extraResources = [], borrowedResources = new Set()) {
   const geometries = new Set(), materials = new Set(), textures = new Set();
+  const instances = new Set();
   scene.traverse(object => {
+    if (object.isInstancedMesh) instances.add(object);
     if (object.geometry) geometries.add(object.geometry);
     for (const material of (Array.isArray(object.material) ? object.material : [object.material])) {
       if (!material) continue;
@@ -12,7 +14,7 @@ export function disposeSceneResources(scene, extraResources = [], borrowedResour
     }
   });
   const released = new Set();
-  for (const set of [geometries, materials, textures, new Set(extraResources)]) {
+  for (const set of [instances, geometries, materials, textures, new Set(extraResources)]) {
     for (const resource of set) {
       if (borrowedResources.has(resource) || released.has(resource)) continue;
       resource.dispose(); released.add(resource);

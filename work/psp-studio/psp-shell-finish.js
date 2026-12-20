@@ -184,7 +184,8 @@ export function createShellFinish(renderer, initialFinish, model = {id:'3000', r
           indices[t + k] = projected[key];
         }
       }
-      const nextPositions = new Float32Array(vertexCount * 3), nextNormals = new Float32Array(vertexCount * 3);
+      const nextPositions = new Float32Array(vertexCount * 3);
+      const nextNormals = new normals.array.constructor(vertexCount * 3);
       const uv = new Float32Array(vertexCount * 2);
       for (let vertex = 0; vertex < vertexCount; vertex++) {
         const i = sourceIds[vertex], axis = projections[vertex] >> 1;
@@ -192,12 +193,13 @@ export function createShellFinish(renderer, initialFinish, model = {id:'3000', r
         const x = positions.getX(i), y = positions.getY(i), z = positions.getZ(i);
         const at = vertex * 3, uvAt = vertex * 2;
         nextPositions[at] = x; nextPositions[at + 1] = y; nextPositions[at + 2] = z;
-        nextNormals[at] = normals.getX(i); nextNormals[at + 1] = normals.getY(i); nextNormals[at + 2] = normals.getZ(i);
+        // Copy packed signed-normalized Blender values verbatim across seams.
+        for (let k = 0; k < 3; k++) nextNormals[at + k] = normals.array[3 * i + k];
         uv[uvAt] = axis === 0 ? -z * sign : axis === 2 ? x * sign : x;
         uv[uvAt + 1] = axis === 1 ? -z * sign : y;
       }
       geometry.setAttribute('position', new THREE.BufferAttribute(nextPositions, 3));
-      geometry.setAttribute('normal', new THREE.BufferAttribute(nextNormals, 3));
+      geometry.setAttribute('normal', new THREE.BufferAttribute(nextNormals, 3, normals.normalized));
       geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
       geometry.setIndex(new THREE.BufferAttribute(vertexCount > 65535 ? indices : Uint16Array.from(indices), 1));
       mappedGeometries.add(geometry);

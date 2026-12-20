@@ -173,8 +173,10 @@ const FINISHES_2000 = [
   { ...metallicBlue, ...getPaintProfile('metallic-blue'), group: '限定纯色' },
 ];
 
+const FINISHES_GO = [black, white];
+
 export function getFinishes(modelId = '3000') {
-  return ({ '1000': FINISHES_1000, '2000': FINISHES_2000, '3000': FINISHES })[modelId] || FINISHES;
+  return ({ '1000': FINISHES_1000, '2000': FINISHES_2000, '3000': FINISHES, go: FINISHES_GO })[modelId] || FINISHES;
 }
 export function getFinish(id, modelId = '3000') {
   const catalog = getFinishes(modelId);

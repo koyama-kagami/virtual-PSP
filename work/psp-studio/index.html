@@ -18,6 +18,7 @@
       <button type="button" class="model-option" data-model="1000" role="radio" aria-label="PSP-1000" aria-checked="false" tabindex="-1">1000</button>
       <button type="button" class="model-option" data-model="2000" role="radio" aria-label="PSP-2000" aria-checked="false" tabindex="-1">2000</button>
       <button type="button" class="model-option selected" data-model="3000" role="radio" aria-label="PSP-3000" aria-checked="true" tabindex="0">3000</button>
+      <button type="button" class="model-option" data-model="go" role="radio" aria-label="PSP Go" aria-checked="false" tabindex="-1">Go</button>
     </div>
     <div class="stage">
       <div class="atmosphere" aria-hidden="true"></div>
@@ -45,6 +46,7 @@
         <button id="back" class="view-button" aria-label="查看背面" aria-pressed="false">背面</button>
         <button id="top-view" class="view-button" aria-label="查看顶部接口" aria-pressed="false">顶部</button>
         <button id="bottom-view" class="view-button" aria-label="查看底部接口" aria-pressed="false">底部</button>
+        <button id="slide" class="view-button" title="滑动屏幕 (U)" aria-expanded="true" aria-controls="viewport" hidden>合上</button>
         <span class="toolbar-divider"></span>
         <button class="icon-button" id="rotate" aria-label="自动旋转" aria-pressed="false" title="自动旋转">
           <svg viewBox="0 0 24 24" fill="none"><path d="M20 10a8 8 0 0 0-13-4L4 9m0-5v5h5M4 14a8 8 0 0 0 13 4l3-3m0 5v-5h-5"/></svg>
@@ -67,7 +69,8 @@
         <div><dt>拖动机身</dt><dd>自由旋转</dd></div>
         <div><dt>拖动摇杆</dt><dd>自由搓动，松手回中</dd></div>
         <div><dt><kbd>Shift</kbd> + 方向键</dt><dd>键盘控制摇杆</dd></div>
-        <div><dt>点击背面仓盖 / <kbd>U</kbd></dt><dd>机械开合，不装卸原生介质</dd></div>
+        <div id="help-umd"><dt>点击背面仓盖 / <kbd>U</kbd></dt><dd>机械开合，不装卸原生介质</dd></div>
+        <div id="help-slide" hidden><dt>上下拖动屏幕 / <kbd>U</kbd></dt><dd>滑开或合上 PSP Go</dd></div>
         <div><dt>滚轮 / 双指缩放</dt><dd>查看细节</dd></div>
         <div><dt><kbd>P</kbd> / 电源拨杆上推</dt><dd>连接本机 XMB / 暂停，长按 3 秒停止</dd></div>
         <div><dt><kbd>H</kbd> / 电源拨杆下拉</dt><dd>HOLD 锁定，拨回中间解锁</dd></div>
@@ -83,7 +86,7 @@
         <div><dt><kbd>N</kbd> / ♪</dt><dd>长按 1 秒静音，再按恢复</dd></div>
         <div><dt><kbd>Esc</kbd></dt><dd>复位视角</dd></div>
       </dl>
-      <p>开机连接本机 PPSSPP，屏幕显示索尼原版 XMB，声音来自原生运行时。需先启动本地桥接并安装固件。机身和键盘传递真实按下、松开及组合键；摇杆松手立即归中。切换机型或颜色保留会话。HOLD、失焦和换壳清除输入；页面隐藏暂停。亮度为宿主控制；UMD 仓仅机械开合。原生功能以当前运行时能力为准。</p>
+      <p>开机连接本机 PPSSPP，屏幕显示索尼原版 XMB，声音来自原生运行时。需先启动本地桥接并安装固件。机身和键盘传递真实按下、松开及组合键；摇杆松手立即归中。切换机型或颜色保留会话。HOLD、失焦和换壳清除输入；页面隐藏暂停。亮度由宿主控制。原生功能以当前运行时能力为准。</p>
     </aside>
     <span class="sr-only" id="status-label">STANDBY</span>
     <div id="toast" role="status" aria-live="polite"></div>

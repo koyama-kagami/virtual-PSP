@@ -1,4 +1,5 @@
 import { getFinishes, getFinish } from './finishes.js';
+import { modelName } from './models.js';
 
 export function mountFinishPicker() {
   const host = document.querySelector('.finishes');
@@ -27,7 +28,7 @@ export function mountFinishPicker() {
       button.setAttribute('aria-checked', String(selected));
       button.classList.toggle('selected', selected);
     }
-    if (announce) document.querySelector('#finish-announcement').textContent = `PSP-${modelId}，已选择${finish.name}`;
+    if (announce) document.querySelector('#finish-announcement').textContent = `${modelName(modelId)}，已选择${finish.name}`;
   }
 
   function setModel(nextModelId, finishId = 'black') {
@@ -35,7 +36,7 @@ export function mountFinishPicker() {
     if (next !== modelId) setOpen(false);
     modelId = next;
     groups.replaceChildren();
-    groups.setAttribute('aria-label', `PSP-${modelId} 配色`);
+    groups.setAttribute('aria-label', `${modelName(modelId)} 配色`);
     const finishes = getFinishes(modelId);
     for (const groupName of [...new Set(finishes.map(finish => finish.group))]) {
       const section = document.createElement('div');

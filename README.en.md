@@ -2,11 +2,13 @@
 
 [简体中文](README.md) | **English**
 
-An interactive virtual PSP for the web. Rotate the device, change its finish, and operate its controls. Three.js renders the PSP-1000 / 2000 / 3000, while a local bridge connects to PPSSPP to run Sony's original 6.61 XMB.
+[Developer handoff (中文)](docs/HANDOFF.md) · [Models and export (中文)](work/psp-studio/docs/model-sources.md) · [XMB setup (中文)](docs/psp-runtime-quickstart.md)
 
-![Actual page screenshots showing the black front shell and red rear shell](docs/screenshots/appearance.jpg)
+An interactive virtual PSP for the web. Rotate the device, change its finish, and operate its controls. Three.js displays Blender models of the PSP-1000, 2000, 3000 and Go. A local bridge connects to PPSSPP to run Sony's original 6.61 XMB.
 
-## Screenshots
+![All four devices captured in the browser](docs/screenshots/models.jpg)
+
+## Screenshots from the earlier runtime build
 
 The original XMB runs in a local PPSSPP process. WebRTC streams its video onto the model's screen.
 
@@ -18,13 +20,13 @@ Side details include the middle frame, Memory Stick cover, POWER / HOLD slider, 
 
 ## Implemented features
 
-- PSP-1000 / 2000 / 3000 appearances, with multiple colors and finishes for each model.
-- Device rotation and zoom, button travel and spring-back, a draggable self-centering analog nub, and a mechanically animated UMD door.
+- Four models with 32 model and finish combinations. Each device remembers its own finish.
+- Rotation and zoom, spring-loaded buttons, a self-centering analog nub, three hinged UMD doors and a sliding display on the Go.
 - Front buttons, L/R shoulder buttons, POWER / HOLD, and combined mouse and keyboard input.
 - Original XMB video streaming. In the current XMB configuration, × confirms, ○ goes back, △ opens options, and □ follows the current screen's behavior.
 - Single-step D-pad taps in XMB, with repeat starting after approximately 400 ms of holding. Pausing, disconnecting, or changing games cancels pending repeats.
 - Native PPSSPP audio, with volume and mute controls on the webpage.
-- Build-time geometry caching, material texture reuse, an independent session lifecycle, and bounded input/video buffers.
+- On-demand geometry decoding, shared paint textures, an independent session lifecycle, and bounded input/video buffers.
 
 This implementation combines a web frontend with a native emulator. It requires local services and a PPSSPP window; audio plays directly from the native process. Full hardware boot, a complete game-launch flow from XMB, UMD media integration, WLAN, and microphone support are not implemented. Game compatibility has not been validated in this project.
 
@@ -86,7 +88,8 @@ For detailed installation, startup, and shutdown instructions, see the [runtime 
 | L / R | Q / E |
 | START / SELECT | Enter / Backspace |
 | Power | Tap P to connect, pause, or resume; hold to disconnect and pause the core |
-| UMD | Click the rear door, or press U |
+| UMD | Click the rear door or press U. The 1000 also has an OPEN latch on top. |
+| PSP Go | Drag the display vertically, click the slide control, or press U. Horizontal drags rotate the device. |
 
 The question-mark button on the page lists all shortcuts. Changing the displayed model does not automatically change the emulator's hardware configuration. POWER controls the host session; UMD and WLAN currently provide mechanical interaction only.
 
@@ -120,7 +123,7 @@ uv run --python .venv/Scripts/python.exe python -m unittest discover -p 'test_*.
 Pop-Location
 ```
 
-The first build bakes the faceplates for all three models. Later builds reuse `.cache/faceplates/`. The output is written to `outputs/psp-3000.html`; rebuild and refresh the page after frontend changes.
+The build embeds all four consoles and two UMD mechanisms in `outputs/psp-3000.html`. Open it directly to inspect the hardware offline. Rebuild and refresh after frontend changes. Normal builds need no Blender installation. See [model sources and export steps](work/psp-studio/docs/model-sources.md).
 
 ```text
 work/psp-studio/   3D models, input, sessions, and frontend tests

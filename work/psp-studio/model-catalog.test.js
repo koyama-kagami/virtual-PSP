@@ -13,6 +13,8 @@ test('colour catalogue isolates hardware generations and falls back within that 
   assert.equal(one.some(f => f.id === 'black-red'), false);
   assert.equal(two.some(f => f.id === 'black-red'), false);
   assert.equal(three.length, 14);
+  assert.deepEqual(finishes.getFinishes('go').map(f => f.english), ['Piano Black', 'Pearl White']);
+  assert.equal(finishes.getFinish('red', 'go').id, 'black');
   assert.equal(finishes.getFinish('black-red', '1000').id, 'black');
   assert.equal(finishes.getFinish('white', '2000').english, 'Ceramic White');
   assert.equal(finishes.getFinish('white', '3000').english, 'Pearl White');
@@ -20,7 +22,7 @@ test('colour catalogue isolates hardware generations and falls back within that 
 
 test('each catalogue has unique, renderable finish entries', () => {
   assert.equal(typeof finishes.getFinishes, 'function');
-  for (const model of ['1000', '2000', '3000']) {
+  for (const model of ['1000', '2000', '3000', 'go']) {
     const list = finishes.getFinishes(model);
     assert.equal(new Set(list.map(f => f.id)).size, list.length);
     for (const finish of list) {
